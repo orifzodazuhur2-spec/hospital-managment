@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+    <section class="auth-card">
+        <h1>Create your account</h1>
+        <p>Register to book and manage your appointments.</p>
+        {% if error %}
+            <p class="form-error" role="alert">{{ error }}</p>
+        {% endif %}
+        <form method="post" class="form">
+            {% csrf_token %}
+            <div class="form-field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="Username" required>
+            </div>
+            <div class="form-field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-field">
+                <label for="password2">Confirm password</label>
+                <input id="password2" name="password2" type="password" placeholder="Confirm your password" required>
+            </div>
+            <button type="submit" class="button">Create account</button>
+        </form>
+        <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+    </section>
+{% endblock %}

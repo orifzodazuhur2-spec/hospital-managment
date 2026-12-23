@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Doctors | Hospital{% endblock %}
+{% block content %}
+    <section class="page-heading">
+        <p class="eyebrow">Care you can trust</p>
+        <h1>Meet our doctors</h1>
+        <p>Find a specialist and book an appointment that works for you.</p>
+    </section>
+    {% if doctors %}
+        <div class="doctor-grid">
+            {% for doctor in doctors %}
+                <article class="doctor-card">
+                    {% if doctor.photo %}
+                        <img class="doctor-photo" src="{{ doctor.photo.url }}" alt="{{ doctor.full_name }}">
+                    {% else %}
+                        <div class="doctor-photo doctor-photo-empty" aria-hidden="true"></div>
+                    {% endif %}
+                    <div class="doctor-card-content">
+                        <p class="eyebrow">{{ doctor.department.name }}</p>
+                        <h2>{{ doctor.full_name }}</h2>
+                        <p>{{ doctor.specialization }}</p>
+                        <p>{{ doctor.experience }} years of experience</p>
+                        <a class="button button-secondary" href="{% url 'doctor_detail' doctor.id %}">View profile</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">No doctors are available yet.</p>
+    {% endif %}
+{% endblock %}

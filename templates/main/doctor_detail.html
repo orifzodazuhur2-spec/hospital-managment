@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ doctor.full_name }} | Hospital{% endblock %}
+{% block content %}
+    <section class="doctor-profile">
+        {% if doctor.photo %}
+            <img class="doctor-profile-photo" src="{{ doctor.photo.url }}" alt="{{ doctor.full_name }}">
+        {% endif %}
+        <div class="doctor-profile-content">
+            <p class="eyebrow">{{ doctor.department.name }}</p>
+            <h1>{{ doctor.full_name }}</h1>
+            <p class="doctor-specialization">{{ doctor.specialization }}</p>
+            <p>{{ doctor.experience }} years of experience</p>
+            {% if user.is_authenticated %}
+                <a class="button" href="{% url 'appointment_create' doctor.id %}">Book an appointment</a>
+            {% else %}
+                <a class="button" href="{% url 'login' %}">Login to book</a>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

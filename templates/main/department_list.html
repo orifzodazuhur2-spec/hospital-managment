@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Departments | Hospital{% endblock %}
+{% block content %}
+    <section class="page-heading">
+        <p class="eyebrow">Our hospital</p>
+        <h1>Departments</h1>
+        <p>Explore the medical departments available at our hospital.</p>
+    </section>
+    {% if departments %}
+        <div class="department-grid">
+            {% for department in departments %}
+                <article class="department-card">
+                    <h2>{{ department.name }}</h2>
+                    <a href="{% url 'doctor_list' %}">View doctors</a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">No departments are available yet.</p>
+    {% endif %}
+{% endblock %}

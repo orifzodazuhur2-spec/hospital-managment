@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My appointments | Hospital{% endblock %}
+{% block content %}
+    <section class="page-heading">
+        <p class="eyebrow">Your care</p>
+        <h1>My appointments</h1>
+        <p>Review the appointments you have booked.</p>
+    </section>
+    {% if appointments %}
+        <div class="appointment-list">
+            {% for appointment in appointments %}
+                <article class="appointment-card">
+                    <div>
+                        <p class="eyebrow">{{ appointment.doctor.department.name }}</p>
+                        <h2>{{ appointment.doctor.full_name }}</h2>
+                        <p>{{ appointment.doctor.specialization }}</p>
+                    </div>
+                    <div class="appointment-meta">
+                        <p>{{ appointment.appoint_date|date:"M d, Y" }}</p>
+                        <p>{{ appointment.appoint_date|date:"H:i" }}</p>
+                        <span class="status">{{ appointment.status|title }}</span>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">You have no appointments yet.</p>
+        <a class="button" href="{% url 'doctor_list' %}">Find a doctor</a>
+    {% endif %}
+{% endblock %}
